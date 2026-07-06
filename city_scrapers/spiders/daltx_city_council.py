@@ -120,7 +120,6 @@ class DaltxCityCouncilSpider(LegistarSpider):
                 if data:
                     events.append(dict(data))
             except Exception as e:
-                # TODO(human): verify auto-resolved merge
-                print(f"Error processing row: {str(e)}")
+                self.logger.warning(f"Error processing row: {e}", exc_info=True)
 
         return events
